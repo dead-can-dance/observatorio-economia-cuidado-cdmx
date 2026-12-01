@@ -6,7 +6,7 @@ class Settings(BaseSettings):
 
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    app_name: str = "CuidaRed API"
+    app_name: str = "MatchAssist API"
     database_url: str = "sqlite:///./cuidared.db"
     secret_key: str = "solo-para-desarrollo"
     access_token_expire_minutes: int = 60

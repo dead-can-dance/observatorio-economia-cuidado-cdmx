@@ -1,4 +1,4 @@
-# CuidaRed — app Flutter
+# MatchAssist — app Flutter
 
 App para Android, iOS y web (computadora y teléfono). Se conecta a la API de `backend/`.
 

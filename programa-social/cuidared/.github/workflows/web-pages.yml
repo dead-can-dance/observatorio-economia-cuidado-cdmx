@@ -28,6 +28,11 @@ jobs:
         working-directory: mobile
       - run: flutter create . --platforms web
         working-directory: mobile
+      - name: Nombre y color de la pestaña del navegador
+        run: |
+          sed -i 's/cuidared_app/MatchAssist/g' web/index.html web/manifest.json
+          sed -i 's/"theme_color": *"#[0-9A-Fa-f]*"/"theme_color": "#6B4FA0"/; s/"background_color": *"#[0-9A-Fa-f]*"/"background_color": "#FBFAFD"/' web/manifest.json
+        working-directory: mobile
       - run: >
           flutter build web --release
           --base-href /cuidared/

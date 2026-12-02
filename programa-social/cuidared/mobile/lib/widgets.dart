@@ -72,7 +72,7 @@ class Encabezado extends StatelessWidget {
           child: const Icon(Icons.diversity_1, size: 17, color: Colors.white),
         ),
         const SizedBox(width: 8),
-        Text('CuidaRed', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: color)),
+        Text('MatchAssist', style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800, color: color)),
         const Spacer(),
         Text('Prototipo', style: TextStyle(fontSize: 12, color: claro ? Colors.white70 : Colores.apagado)),
         if (alSalir != null)

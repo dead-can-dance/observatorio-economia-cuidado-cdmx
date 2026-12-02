@@ -76,7 +76,7 @@ class _PantallaInicioState extends State<PantallaInicio> {
                   child: const Icon(Icons.diversity_1, color: Colors.white),
                 ),
                 const SizedBox(width: 10),
-                const Text('CuidaRed', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: Colors.white)),
+                const Text('MatchAssist', style: TextStyle(fontSize: 24, fontWeight: FontWeight.w800, color: Colors.white)),
                 const Spacer(),
                 const Text('Prototipo', style: TextStyle(color: Colors.white70, fontSize: 12)),
               ]),

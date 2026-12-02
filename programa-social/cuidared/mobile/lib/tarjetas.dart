@@ -174,7 +174,7 @@ class _FilaCriterio extends StatelessWidget {
         colorIcono = const Color(0xFFE0A100);
       case 'no_coincide':
         icono = Icons.cancel_rounded;
-        colorIcono = Colores.coral;
+        colorIcono = Colores.tinta;
       default:
         icono = Icons.help_rounded;
         colorIcono = Colores.apagado;
@@ -290,7 +290,7 @@ class TarjetaDeslizableState extends State<TarjetaDeslizable> with SingleTickerP
                           opacity: fuerza,
                           child: Transform.rotate(
                             angle: dx > 0 ? -0.22 : 0.22,
-                            child: dx > 0 ? const _Sello('ME INTERESA', Colores.verde) : const _Sello('PASAR', Colores.coral),
+                            child: dx > 0 ? const _Sello('ME INTERESA', Colores.verde) : const _Sello('PASAR', Colores.tinta),
                           ),
                         ),
                       ),

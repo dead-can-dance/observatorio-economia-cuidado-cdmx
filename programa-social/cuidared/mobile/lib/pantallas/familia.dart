@@ -287,7 +287,7 @@ class _PilaTarjetasState extends State<PilaTarjetas> {
               icono: Icons.close_rounded,
               etiqueta: 'Pasar',
               tam: 62,
-              colorIcono: Colores.coral,
+              colorIcono: Colores.tinta,
               alPresionar: _ocupado ? null : () => _clave.currentState?.deslizar(false)),
           const SizedBox(width: 36),
           _BotonRedondo(

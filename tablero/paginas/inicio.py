@@ -20,7 +20,8 @@ from componentes import (ESTADOS, embudo, esc, f_ent, f_horas, f_num, f_pct, ins
                          nota_fuente, tarjeta, vacio, ver_tabla)
 from estilo import CRITICO, CUIDADO, DOMESTICO, MERCADO, VIOLETA
 
-CUIDARED = 'https://karenitzelsanchez41-rgb.github.io/cuidared/'
+# La app se llamaba CuidaRed; la dirección publicada conserva ese nombre para no romper enlaces.
+MATCHASSIST = 'https://karenitzelsanchez41-rgb.github.io/cuidared/'
 FLECHA = ':material/arrow_forward:'
 # Las mismas fechas de pronóstico y anotaciones que la página Decisión.
 FECHA_PERIODO = {'2026-S2': '2026-11-01', '2027-S1': '2027-05-01', '2027-S2': '2027-11-01'}
@@ -179,14 +180,14 @@ iniciativas = [
     ('Observatorio de datos', 'Mide dónde y cuánto trabajo de cuidado recae sobre las mujeres y qué oferta tienen '
      'cerca.'),
     ('Del dato a la decisión', 'Evalúa, como escenario simulado, una red de cuidado a domicilio en Iztapalapa.'),
-    ('CuidaRed', 'Una aplicación del equipo para conectar necesidades de cuidado con personas que pueden ofrecer '
-     'apoyo. Tiene su propio espacio en la exposición.'),
+    ('MatchAssist', 'Una aplicación del equipo para conectar necesidades de cuidado con personas que pueden '
+     'ofrecer apoyo. Tiene su propio espacio en la exposición.'),
 ]
 for col, (nombre, texto) in zip(st.columns(3, gap='large'), iniciativas):
     with col:
         st.html(f'<ul class="obs-portada-iniciativas"><li><b>{esc(nombre)}</b>{esc(texto)}</li></ul>')
-        if nombre == 'CuidaRed':
-            st.link_button('Conoce el prototipo de CuidaRed', CUIDARED, icon=':material/open_in_new:',
+        if nombre == 'MatchAssist':
+            st.link_button('Conoce el prototipo de MatchAssist', MATCHASSIST, icon=':material/open_in_new:',
                            type='tertiary')
 
 # --- 5. Explorar el observatorio --------------------------------------------------------------

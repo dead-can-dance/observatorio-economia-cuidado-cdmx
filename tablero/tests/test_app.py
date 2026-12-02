@@ -78,8 +78,8 @@ def test_portada_cuenta_la_historia_y_lleva_a_cada_pagina():
     assert '44.4' in t and '61.2' in t and '3.2' in t, 'las señales de la ENASIC se leen de kpi_cdmx'
     assert 'no permite cifras de la CDMX' in t, 'la ENASIC se presenta solo como nacional'
     assert '125,256' in t and 'Exploratorio' in t
-    assert 'CuidaRed' in t
-    assert any('cuidared' in e.proto.url for e in at.get('link_button'))
+    assert 'MatchAssist' in t
+    assert any('cuidared' in e.proto.url for e in at.get('link_button')), 'la dirección publicada conserva cuidared'
     enlaces = [e.proto.label for e in at.get('page_link')]
     for pagina in ('México', 'Ciudad de México', 'Alcaldías', 'Territorio', 'Decisión', 'Metodología'):
         assert f'Ir a {pagina}' in enlaces

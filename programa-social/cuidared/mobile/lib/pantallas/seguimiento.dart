@@ -256,16 +256,16 @@ class _Paso extends StatelessWidget {
           width: 28,
           height: 28,
           decoration: BoxDecoration(
-              gradient: degradadoCoral,
+              gradient: degradadoAcento,
               shape: BoxShape.circle,
-              boxShadow: [BoxShadow(color: Colores.coral.withValues(alpha: 0.45), blurRadius: 12, spreadRadius: 2)]),
+              boxShadow: [BoxShadow(color: Colores.acento.withValues(alpha: 0.45), blurRadius: 12, spreadRadius: 2)]),
           child: const Icon(Icons.more_horiz_rounded, size: 18, color: Colors.white),
         );
       default:
         marca = Container(
           width: 28,
           height: 28,
-          decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: const Color(0xFF9FB8B5), width: 2)),
+          decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: const Color(0xFFC9C0DD), width: 2)),
         );
     }
     final actual = p.estado == 'actual';

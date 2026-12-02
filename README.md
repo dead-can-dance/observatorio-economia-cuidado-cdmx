@@ -17,10 +17,10 @@ DENUE y su pronóstico, un modelo que estima las horas de cuidado por AGEB y la 
 financiera de una red de cuidado a domicilio en Iztapalapa (escenario simulado). Ver
 [Capa analítica: del dato a la decisión](#capa-analítica-del-dato-a-la-decisión).
 
-El tercer componente es **CuidaRed**, el programa social: una app móvil (Flutter) con su
-API (FastAPI) que vincula a familias que necesitan cuidado con cuidadoras de su misma
-zona. Vive en `programa-social/cuidared/`; ver
-[Programa social: CuidaRed](#programa-social-cuidared).
+El tercer componente es **MatchAssist** (antes CuidaRed), el programa social: una app móvil
+(Flutter) con su API (FastAPI) que vincula a familias que necesitan cuidado con cuidadoras
+de su misma zona. Vive en `programa-social/cuidared/`; ver
+[Programa social: MatchAssist](#programa-social-matchassist).
 
 > **Inicio rápido del observatorio:** `python iniciar.py` y se abre en
 > <http://127.0.0.1:8000>. Solo necesita Python 3.10+; ver
@@ -526,7 +526,7 @@ coincide, hay que avisar al equipo antes de seguir:
 ├── figuras/                     Gráficas generadas por los notebooks
 │
 ├── programa-social/
-│   └── cuidared/                CuidaRed: app Flutter (mobile/), API FastAPI
+│   └── cuidared/                MatchAssist: app Flutter (mobile/), API FastAPI
 │                                (backend/), documentación y evidencias (docs/)
 │
 └── docs/
@@ -562,7 +562,7 @@ simulado** (ver advertencia 7 del diccionario).
 
 ---
 
-## Programa social: CuidaRed
+## Programa social: MatchAssist
 
 Es la parte del proyecto que **actúa** sobre lo que el observatorio mide: una plataforma que
 vincula a familias que necesitan cuidado («Necesito cuidado») con cuidadoras de su misma
@@ -570,9 +570,13 @@ zona («Puedo cuidar»), y que registra las horas y el pago del servicio. Es un 
 independiente dentro del repositorio, con su propio README, sus pruebas y su
 `docker-compose.yml`; no comparte código ni base de datos con el observatorio.
 
+Antes se llamaba CuidaRed. La carpeta `programa-social/cuidared/`, la dirección publicada y
+la API conservan ese nombre para no romper los enlaces.
+
 | Parte | Dónde | Qué hace |
 |---|---|---|
 | App móvil | `programa-social/cuidared/mobile/` | Flutter (Android, iOS y web). Registro por perfil, tarjetas para deslizar con el puntaje de compatibilidad, vinculaciones y seguimiento de horas. |
+| Aviso de privacidad | `programa-social/cuidared/mobile/lib/pantallas/aviso.dart` | Aviso integral conforme a la LFPDPPP (DOF 20-03-2025). Se muestra al registrarse y hay que aceptarlo para crear la cuenta; la API guarda la fecha del consentimiento. |
 | API | `programa-social/cuidared/backend/` | FastAPI + PostgreSQL. Autenticación con JWT, contraseñas con scrypt y contacto oculto hasta que hay vinculación. |
 | Documentación | `programa-social/cuidared/docs/` | Alcance del MVP, modelo de datos, reglas del matching, seguimiento de horas y capturas de evidencia. |
 
@@ -629,15 +633,20 @@ Notion, no en el repositorio.
   microdatos del Censo (muestra ampliada) se podría estimar por municipio con menos supuestos.
 - El pronóstico de la oferta no incorpora los 300 Centros de Cuidado Infantil anunciados por
   la CDMX en 09/2026. Cuando aparezcan en el DENUE habrá que volver a correr el notebook 03.
-- **CuidaRed y el modelo financiero todavía no usan la misma regla de precio.** En la app,
+- **MatchAssist y el modelo financiero todavía no usan la misma regla de precio.** En la app,
   cada cuidadora define su rango de tarifa y la tarifa acordada es el punto medio del
   traslape con el presupuesto de la familia; el modelo financiero (`factibilidad.py`) supone
   una tarifa social de $100 por hora ($60 de copago + $40 de subsidio público). Falta que la
   app modele el subsidio, o que la tarifa social se fije como el rango de las cuidadoras de la
   red.
-- CuidaRed tiene pendientes en su propio README los pasos de pruebas de privacidad y
-  documentación final. En producción, la API debe correr con un `SECRET_KEY` largo y
-  aleatorio, nunca con el valor de desarrollo.
+- **El aviso de privacidad de MatchAssist promete dos cosas que la app todavía no hace:** la
+  casilla «Acepto los usos adicionales» para negarse a las finalidades adicionales
+  (sección 3 del aviso) y el acceso al aviso desde el menú de la cuenta (sección 14). Hoy
+  solo se puede leer al registrarse. Hay que agregarlas a la app o ajustar esas dos
+  secciones del texto.
+- MatchAssist tiene pendiente en su propio README la documentación final y el video de
+  demostración. En producción, la API debe correr con un `SECRET_KEY` largo y aleatorio,
+  nunca con el valor de desarrollo.
 - El nivel nacional del observatorio se limita a lo que traen los datos del repositorio
   (ENUT 2024 nacional y ENASIC 2022). Un desglose por entidad o el valor económico del
   trabajo no remunerado (Cuenta Satélite del INEGI) requerirían fuentes nuevas.

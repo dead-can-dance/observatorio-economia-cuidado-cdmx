@@ -4,6 +4,7 @@ import '../modelos.dart';
 import '../sesion.dart';
 import '../tema.dart';
 import '../widgets.dart';
+import 'aviso.dart';
 
 class PantallaAcceso extends StatefulWidget {
   final Sesion sesion;
@@ -26,6 +27,7 @@ class _PantallaAccesoState extends State<PantallaAcceso> {
   final _email = TextEditingController();
   final _password = TextEditingController();
   final _nombre = TextEditingController();
+  final _desplazAviso = ScrollController();
   late bool _registro = widget.registroInicial;
   late final String _perfil = widget.perfilInicial;
   String? _zona;
@@ -38,19 +40,12 @@ class _PantallaAccesoState extends State<PantallaAcceso> {
     _email.dispose();
     _password.dispose();
     _nombre.dispose();
+    _desplazAviso.dispose();
     super.dispose();
   }
 
-  Future<void> _avisoPrivacidad() => showDialog<void>(
-        context: context,
-        builder: (_) => AlertDialog(
-          title: const Text('Aviso de privacidad (borrador)'),
-          content: const Text(
-              'Este es un prototipo académico. Guardamos tu correo, nombre y zona para vincularte con otras personas. '
-              'Tu correo solo se comparte cuando ambas partes aceptan. Usa únicamente datos de ejemplo.'),
-          actions: [TextButton(onPressed: () => Navigator.pop(context), child: const Text('Cerrar'))],
-        ),
-      );
+  Future<void> _avisoPrivacidad() =>
+      Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const PantallaAviso()));
 
   Future<void> _enviar() async {
     setState(() {
@@ -128,15 +123,43 @@ class _PantallaAccesoState extends State<PantallaAcceso> {
                 const EtiquetaCampo('Zona'),
                 SeleccionZona(valor: _zona, alCambiar: (v) => setState(() => _zona = v)),
                 const SizedBox(height: 8),
+                Container(
+                  margin: const EdgeInsets.only(top: 4, bottom: 6),
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: Colores.menta,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: Colores.borde),
+                  ),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    const Text('Aviso de privacidad',
+                        style: TextStyle(fontSize: 13, fontWeight: FontWeight.w800, color: Colores.verdeProfundo)),
+                    const SizedBox(height: 6),
+                    SizedBox(
+                      height: 170,
+                      child: Scrollbar(
+                        controller: _desplazAviso,
+                        thumbVisibility: true,
+                        child: SingleChildScrollView(
+                          controller: _desplazAviso,
+                          padding: const EdgeInsets.only(right: 12),
+                          child: const ContenidoAviso(),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    GestureDetector(
+                        onTap: _avisoPrivacidad,
+                        child: const Text('Leer aviso completo',
+                            style: TextStyle(color: Colores.verde, fontWeight: FontWeight.w700))),
+                  ]),
+                ),
                 CheckboxListTile(
                   value: _acepto,
                   onChanged: (v) => setState(() => _acepto = v ?? false),
                   contentPadding: EdgeInsets.zero,
                   controlAffinity: ListTileControlAffinity.leading,
                   title: const Text('Acepto el aviso de privacidad', style: TextStyle(fontSize: 14)),
-                  subtitle: GestureDetector(
-                      onTap: _avisoPrivacidad,
-                      child: const Text('Leer aviso', style: TextStyle(color: Colores.verde, fontWeight: FontWeight.w700))),
                 ),
               ],
               const SizedBox(height: 14),

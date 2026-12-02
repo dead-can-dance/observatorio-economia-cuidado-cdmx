@@ -8,17 +8,17 @@ import 'sesion.dart';
 import 'tema.dart';
 
 void main() {
-  runApp(const CuidaRedApp());
+  runApp(const MatchAssistApp());
 }
 
-class CuidaRedApp extends StatefulWidget {
-  const CuidaRedApp({super.key});
+class MatchAssistApp extends StatefulWidget {
+  const MatchAssistApp({super.key});
 
   @override
-  State<CuidaRedApp> createState() => _CuidaRedAppState();
+  State<MatchAssistApp> createState() => _MatchAssistAppState();
 }
 
-class _CuidaRedAppState extends State<CuidaRedApp> {
+class _MatchAssistAppState extends State<MatchAssistApp> {
   final Sesion _sesion = Sesion();
 
   @override
@@ -29,7 +29,7 @@ class _CuidaRedAppState extends State<CuidaRedApp> {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'CuidaRed',
+        title: 'MatchAssist',
         debugShowCheckedModeBanner: false,
         theme: crearTema(),
         locale: const Locale('es', 'MX'),

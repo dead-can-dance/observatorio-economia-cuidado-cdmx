@@ -1,17 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-/// Paleta de CuidaRed. Para cambiar la identidad visual basta con editar estos valores.
+/// Paleta de MatchAssist. Para cambiar la identidad visual basta con editar estos valores.
+/// Colores de la propuesta: 6B4FA0, 9277CF, FBFAFD, F0EDF6, 221D2E y 16131D.
+/// verdeProfundo, apagado y borde son tonos derivados de esa paleta (mezclas con sus mismos colores).
 class Colores {
-  static const verde = Color(0xFF0F6F6A);
-  static const verdeProfundo = Color(0xFF0A3F3D);
-  static const turquesa = Color(0xFF2CC3AE);
-  static const coral = Color(0xFFFF7A59);
-  static const fondo = Color(0xFFF2F7F6);
-  static const tinta = Color(0xFF10302E);
-  static const apagado = Color(0xFF506967);
-  static const borde = Color(0xFFD9E5E3);
-  static const menta = Color(0xFFDDF3EE);
+  static const verde = Color(0xFF6B4FA0); // morado principal (el nombre se conserva por el resto del código)
+  static const verdeProfundo = Color(0xFF3C2E58); // morado oscuro: inicio de los degradados
+  static const turquesa = Color(0xFF9277CF); // morado claro: final de los degradados
+  static const acento = Color(0xFF9277CF);
+  static const fondo = Color(0xFFFBFAFD);
+  static const tinta = Color(0xFF221D2E);
+  static const noche = Color(0xFF16131D);
+  static const apagado = Color(0xFF6A6577);
+  static const borde = Color(0xFFDDD7EB);
+  static const menta = Color(0xFFF0EDF6); // lavanda suave para fondos de iconos y etiquetas
   static const ambar = Color(0xFFFFE3A3);
   static const error = Color(0xFFB3261E);
 }
@@ -22,18 +25,18 @@ const degradadoMarca = LinearGradient(
   colors: [Colores.verdeProfundo, Colores.verde, Colores.turquesa],
 );
 
-const degradadoCoral = LinearGradient(
+const degradadoAcento = LinearGradient(
   begin: Alignment.topLeft,
   end: Alignment.bottomRight,
-  colors: [Color(0xFFFF7A59), Color(0xFFFFB347)],
+  colors: [Color(0xFF9277CF), Color(0xFFB8A6E6)],
 );
 
 const _paletasRetrato = <List<Color>>[
-  [Color(0xFF0F6F6A), Color(0xFF2CC3AE)],
-  [Color(0xFFFF7A59), Color(0xFFFFB347)],
-  [Color(0xFF5B5BD6), Color(0xFF9B8CF5)],
-  [Color(0xFFE0507F), Color(0xFFFF9EC4)],
-  [Color(0xFF1B7FB8), Color(0xFF6CCBEA)],
+  [Color(0xFF6B4FA0), Color(0xFF9277CF)],
+  [Color(0xFF3C2E58), Color(0xFF9277CF)],
+  [Color(0xFF221D2E), Color(0xFF6B4FA0)],
+  [Color(0xFF4F3A7E), Color(0xFF9277CF)],
+  [Color(0xFF6B4FA0), Color(0xFFB8A6E6)],
 ];
 
 /// Un degradado distinto para cada persona (siempre el mismo para el mismo nombre).
@@ -52,7 +55,7 @@ BoxDecoration decoracionTarjeta({bool sombra = false}) => BoxDecoration(
       border: sombra ? null : Border.all(color: Colores.borde),
       boxShadow: [
         BoxShadow(
-          color: Colores.verdeProfundo.withValues(alpha: sombra ? 0.16 : 0.05),
+          color: Colores.noche.withValues(alpha: sombra ? 0.16 : 0.05),
           blurRadius: sombra ? 28 : 12,
           offset: Offset(0, sombra ? 14 : 4),
         ),
